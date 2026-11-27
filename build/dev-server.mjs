@@ -21,8 +21,7 @@ const manifestNear = (dir) => {
   }
 };
 
-// A sibling checkout's build wins over the installed package: the installed one lacks the chunks it lazy-loads,
-// and a local rebuild then needs no reinstall.
+// A sibling checkout's build wins over the installed package, so a local rebuild needs no reinstall.
 const vendorBundle = (name, from, sibling) => {
   const local = sibling && path.resolve(root, '..', sibling);
 
