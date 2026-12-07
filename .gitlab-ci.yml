@@ -5,16 +5,16 @@ stages:
 
 before_script:
   - pwd
-  - echo $CI_BUILD_REF_NAME
+  - echo $CI_COMMIT_REF_NAME
   - git remote -v
   - git reset --hard HEAD
   - git stash
-  - git pull origin $CI_BUILD_REF_NAME
+  - git pull origin $CI_COMMIT_REF_NAME
 
 after_script:
   - git reset --hard HEAD
   - git stash
-  - git pull origin $CI_BUILD_REF_NAME
+  - git pull origin $CI_COMMIT_REF_NAME
 
 1_pnpm_install_test_build:
   stage: 1_linter
